@@ -129,6 +129,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px;background:line
     <p>Practiquemos inglés con la seño Grace 🍫📚</p>
   </div>
   <button class="audio-btn" id="welcomeBtn" title="Escuchar bienvenida">🔊</button>
+  <button class="audio-btn" id="resetBtn" title="Resetear progreso" style="background:#E53935;margin-left:6px">🔄</button>
 </header>
 
 <div class="score-bar">
@@ -474,6 +475,24 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px;background:line
   </div>
 </section>
 
+<!-- RESET MODAL -->
+<div id="resetModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9998;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:20px;padding:24px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)">
+    <div style="font-size:48px;margin-bottom:8px">🤔</div>
+    <h2 style="color:var(--orange-d);font-size:20px;margin-bottom:10px">¿Empezar de cero?</h2>
+    <p style="font-size:14px;line-height:1.5;margin-bottom:16px;color:var(--brown-d)">
+      Esto va a borrar <strong>todas tus estrellas, racha y tarjetas aprendidas</strong>. No se puede deshacer.
+    </p>
+    <p style="font-size:13px;color:var(--brown);background:#FFF8E7;padding:10px;border-radius:10px;margin-bottom:16px">
+      💡 Sirve cuando querés volver a practicar desde el principio sin mezclar el progreso viejo.
+    </p>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn btn-light" onclick="closeResetModal()">✋ Mejor no</button>
+      <button class="btn" style="background:#E53935;color:#fff" onclick="doReset()">🔄 Sí, empezar de cero</button>
+    </div>
+  </div>
+</div>
+
 </div><!-- /app -->
 
 
@@ -558,6 +577,34 @@ function speakEs(text){
 document.getElementById('welcomeBtn').addEventListener('click', ()=>{
   const greet = Math.random()<0.5 ? 'Hola Isa' : 'Hola Pichis';
   speakEs(greet+', ¡hoy practicamos inglés juntas!');
+});
+
+/* ============ RESET ============ */
+function openResetModal(){
+  document.getElementById('resetModal').style.display='flex';
+}
+function closeResetModal(){
+  document.getElementById('resetModal').style.display='none';
+}
+function doReset(){
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  state.stars=0; state.streak=0; state.correct=0;
+  state.vocabIdx=0; state.vocabKnown={};
+  updateScore();
+  renderVocabDots();
+  showVocab();
+  // Hide all game sub-panels so they restart fresh
+  ['analogGame','digitalGame','writeGame','routineGame','compGame'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.style.display='none';
+  });
+  closeResetModal();
+  setTab('home');
+  showEncourage('🔄 ¡Listo! Empezamos de nuevo, Pichis.');
+}
+document.getElementById('resetBtn').addEventListener('click', openResetModal);
+document.getElementById('resetModal').addEventListener('click', (e)=>{
+  if(e.target.id==='resetModal') closeResetModal();
 });
 
 /* ============ TIME HELPERS ============ */
