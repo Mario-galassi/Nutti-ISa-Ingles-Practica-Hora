@@ -21,12 +21,12 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px;background:line
 .mascot img{width:100%;height:100%;object-fit:cover}
 .titles h1{font-size:22px;color:var(--orange-d);line-height:1.1}
 .titles p{font-size:13px;color:var(--brown);margin-top:2px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 4px;margin-bottom:12px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex-shrink:0;padding:10px 14px;background:#fff;border:2px solid var(--orange);color:var(--brown-d);border-radius:24px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:bold;white-space:nowrap;transition:all .15s}
-.tab.active{background:var(--orange);color:#fff;transform:scale(1.05);box-shadow:0 3px 10px rgba(255,140,66,.45)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 2px;margin-bottom:12px}
+.tab{padding:10px 6px;background:#fff;border:2px solid var(--orange);color:var(--brown-d);border-radius:14px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:bold;line-height:1.2;text-align:center;transition:all .15s;min-height:54px;display:flex;align-items:center;justify-content:center}
+.tab.active{background:var(--orange);color:#fff;box-shadow:0 3px 10px rgba(255,140,66,.45)}
 .tab:hover{background:#fff5eb}
 .tab.active:hover{background:var(--orange-d)}
+@media(min-width:720px){.tabs{grid-template-columns:repeat(8,1fr)}.tab{font-size:13px;min-height:50px}}
 .card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 14px rgba(139,69,19,.12);margin-bottom:12px}
 .card h2{color:var(--orange-d);font-size:20px;margin-bottom:10px}
 .card h3{color:var(--brown-d);font-size:16px;margin:14px 0 8px}
@@ -54,7 +54,8 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px;background:line
 .big{font-size:28px;font-weight:bold}
 .huge{font-size:40px;font-weight:bold;color:var(--orange-d)}
 .stars{font-size:16px;color:var(--gold);font-weight:bold}
-.score-bar{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--yellow) 0%,var(--gold) 100%);padding:8px 14px;border-radius:14px;margin-bottom:10px;font-weight:bold;color:var(--brown-d);font-size:14px}
+.score-bar{display:flex;justify-content:space-around;align-items:center;background:linear-gradient(135deg,var(--yellow) 0%,var(--gold) 100%);padding:8px 10px;border-radius:14px;margin-bottom:10px;font-weight:bold;color:var(--brown-d);font-size:13px;flex-wrap:wrap;gap:6px}
+.score-bar > span{white-space:nowrap}
 .input-time{font-size:18px;padding:10px 14px;border:3px solid var(--orange);border-radius:14px;width:160px;text-align:center;font-family:inherit;font-weight:bold;color:var(--brown-d);background:var(--cream)}
 .input-time:focus{outline:none;border-color:var(--orange-d);background:#fff}
 .feedback{padding:12px;border-radius:12px;margin:10px 0;font-weight:bold;font-size:15px;text-align:center;animation:pop .3s}
@@ -137,14 +138,14 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px;background:line
 </div>
 
 <div class="tabs" id="tabs">
-  <button class="tab active" data-tab="home">🏠 Inicio</button>
-  <button class="tab" data-tab="grace">📋 Tareas de Grace</button>
-  <button class="tab" data-tab="analog">🕐 Reloj de agujas</button>
-  <button class="tab" data-tab="digital">📱 Reloj digital</button>
-  <button class="tab" data-tab="write">✍️ Escribir la hora</button>
-  <button class="tab" data-tab="routine">🌅 Rutinas</button>
-  <button class="tab" data-tab="vocab">🃏 Vocabulario</button>
-  <button class="tab" data-tab="comprehension">🧠 Comprensión</button>
+  <button class="tab active" data-tab="home">🏠<br>Inicio</button>
+  <button class="tab" data-tab="grace">📋<br>Tareas</button>
+  <button class="tab" data-tab="analog">🕐<br>Agujas</button>
+  <button class="tab" data-tab="digital">📱<br>Digital</button>
+  <button class="tab" data-tab="write">✍️<br>Escribir</button>
+  <button class="tab" data-tab="routine">🌅<br>Rutinas</button>
+  <button class="tab" data-tab="vocab">🃏<br>Vocab</button>
+  <button class="tab" data-tab="comprehension">🧠<br>Leer</button>
 </div>
 
 <!-- HOME -->
